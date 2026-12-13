@@ -20,7 +20,7 @@ function CollectionCard({ c, i }: { c: Collection; i: number }) {
           style={{ ["--a" as string]: col.a, ["--b" as string]: col.b, ["--sd" as string]: `${(i % 5) * 1.1}s` }}
           className="group card-border relative block h-full rounded-[2rem] transition-shadow duration-500 hover:shadow-[0_40px_90px_-30px_var(--b)]"
         >
-          <div className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
+          <div className="relative clip-round flex h-full flex-col rounded-[2rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
             {/* ---- cover: identical square for every collection ---- */}
             <div className="relative aspect-square overflow-hidden">
               <div className="absolute inset-0" style={{ background: `radial-gradient(70% 60% at 50% 42%, ${col.b}55, transparent 70%), linear-gradient(180deg, ${col.b}25, transparent 65%)` }} />
@@ -40,7 +40,7 @@ function CollectionCard({ c, i }: { c: Collection; i: number }) {
             </div>
 
             {/* ---- details: fixed height so every card matches ---- */}
-            <div className="relative flex h-[10.5rem] flex-col px-6 pb-6 pt-9">
+            <div className="relative flex min-h-[10.5rem] flex-col px-5 pb-6 pt-9 sm:h-[10.5rem] sm:px-6">
               <span
                 className="absolute -top-7 right-6 flex h-14 w-14 items-center justify-center rounded-full text-2xl text-ink shadow-[0_14px_30px_-10px_var(--b)] transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110"
                 style={{ background: `linear-gradient(135deg, ${col.b}, ${col.a})` }}
@@ -48,9 +48,9 @@ function CollectionCard({ c, i }: { c: Collection; i: number }) {
                 <FiArrowUpRight />
               </span>
 
-              <h3 className="truncate pr-14 font-display text-[2.1rem] leading-none text-ivory transition-colors duration-500 group-hover:[color:var(--a)]">{c.title}</h3>
+              <h3 className="line-clamp-2 break-words pr-14 font-display text-3xl leading-[1.05] sm:line-clamp-1 sm:truncate sm:text-[2.1rem] sm:leading-none text-ivory transition-colors duration-500 group-hover:[color:var(--a)]">{c.title}</h3>
               <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ivory/60">{c.subtitle || "Explore the collection"}</p>
-              <span className="mt-auto flex items-center gap-3 text-[0.62rem] font-bold uppercase tracking-[0.24em]" style={{ color: col.a }}>
+              <span className="mt-auto flex items-center gap-3 pt-4 text-[0.62rem] font-bold uppercase tracking-[0.24em]" style={{ color: col.a }}>
                 Explore collection
                 <span className="h-px w-8 transition-all duration-500 group-hover:w-16" style={{ background: col.a }} />
               </span>
@@ -86,7 +86,7 @@ export default function CollectionsSection() {
         </div>
 
         {loading ? (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2].map((n) => (
               <div key={n} className="aspect-[4/5] animate-pulse rounded-[1.75rem] bg-ink-3" />
             ))}
@@ -101,7 +101,7 @@ export default function CollectionsSection() {
             <p className="font-display text-4xl italic text-ivory/70">New collections arriving soon.</p>
           </div>
         ) : (
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
             {collections.map((c, i) => (
               <CollectionCard key={c._id} c={c} i={i} />
             ))}

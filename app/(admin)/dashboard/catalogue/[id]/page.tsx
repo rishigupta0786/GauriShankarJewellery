@@ -243,7 +243,7 @@ export default function CatalogueItemsPage() {
         <div className="hairline my-8" />
 
         {fetching ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {[0, 1, 2, 3].map((n) => <div key={n} className="h-96 animate-pulse rounded-3xl bg-ink-3" />)}
           </div>
         ) : filtered.length === 0 ? (
@@ -253,7 +253,7 @@ export default function CatalogueItemsPage() {
             {!query && <button onClick={openAdd} className="btn btn-gold mt-8">Add first design</button>}
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((item, i) => (
               <ItemCard
                 key={item._id}

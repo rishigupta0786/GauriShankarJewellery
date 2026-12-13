@@ -39,7 +39,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="grid min-h-screen lg:grid-cols-2">
+    <main className="grid grid-cols-1 min-h-screen lg:grid-cols-2">
       {/* Brand panel */}
       <section className="relative hidden overflow-hidden lg:block">
         <Image src="/aboutHero.webp" alt="" fill priority sizes="50vw" className="object-cover" />

@@ -1,9 +1,12 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
-/** 3D tilt that follows the pointer, with a moving specular glare. */
+/**
+ * 3D tilt that follows a mouse, with a moving glare. On touch devices (phones/tablets)
+ * it renders a plain wrapper — no transforms — which keeps cards crisp on iOS Safari.
+ */
 export default function TiltCard({
   children,
   className,
@@ -21,9 +24,19 @@ export default function TiltCard({
   const rotateX = useTransform(sy, [0, 1], [max, -max]);
   const glare = useTransform(
     [sx, sy],
-    ([x, y]: number[]) =>
-      `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgba(236,212,138,.18), transparent 60%)`,
+    ([x, y]: number[]) => `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgba(236,212,138,.18), transparent 60%)`,
   );
+
+  const [fine, setFine] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const on = () => setFine(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  if (!fine) return <div className={`relative ${className ?? ""}`}>{children}</div>;
 
   return (
     <motion.div

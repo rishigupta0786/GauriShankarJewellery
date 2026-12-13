@@ -17,7 +17,7 @@ export default function Footer() {
     <footer className="relative overflow-x-clip border-t border-gold/15 bg-gradient-to-b from-transparent to-ink/70">
       <div className="absolute -top-40 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-violet-600/25 blur-[120px]" />
       <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10">
-        <div className="grid gap-14 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-14 md:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <Image src="/logotext.png" alt="Gauri Shankar Jewellers" width={320} height={100} className="w-64 h-auto -ml-4" />
             <p className="mt-4 max-w-sm font-display text-2xl italic leading-snug text-ivory/70">

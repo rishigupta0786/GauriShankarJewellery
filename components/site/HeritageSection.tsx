@@ -83,7 +83,7 @@ export default function HeritageSection() {
             </h2>
           </div>
 
-          <div className="grid gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08} y={30} className="group bg-ink-2/80 p-8 backdrop-blur-sm transition-colors duration-500 hover:bg-ink-3">
                 <span className="mb-10 flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 text-2xl text-gold transition-all duration-500 group-hover:rotate-[360deg] group-hover:border-gold group-hover:bg-gold group-hover:text-ink">

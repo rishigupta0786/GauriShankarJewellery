@@ -49,7 +49,7 @@ export default function ItemViewModal({ item, currentImageIndex, onClose, onEdit
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.97 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        data-lenis-prevent="true" className="relative z-10 grid max-h-[92vh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-[2rem] md:overflow-hidden border border-gold/20 bg-ink-2 shadow-2xl md:grid-cols-2"
+        data-lenis-prevent="true" className="relative z-10 grid grid-cols-1 max-h-[92vh] w-full max-w-5xl overflow-y-auto overscroll-contain rounded-[2rem] md:overflow-hidden border border-gold/20 bg-ink-2 shadow-2xl md:grid-cols-2"
       >
         <button onClick={onClose} aria-label="Close" className="absolute right-4 top-4 z-20 rounded-full bg-ink/70 p-2.5 text-ivory backdrop-blur-md hover:bg-gold hover:text-ink"><FiX /></button>
 

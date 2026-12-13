@@ -183,7 +183,7 @@ export default function DashboardPage() {
         </motion.section>
 
         {fetching ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {[0, 1, 2, 3].map((n) => <div key={n} className="h-80 animate-pulse rounded-3xl bg-ink-3" />)}
           </div>
         ) : items.length === 0 ? (
@@ -194,7 +194,7 @@ export default function DashboardPage() {
             <button onClick={openNew} className="btn btn-gold mt-8">Create first collection</button>
           </div>
         ) : (
-          <motion.div layout className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <motion.div layout className="grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {items.map((item, i) => (
               <CollectionCard
                 key={item._id}

@@ -29,7 +29,7 @@ export default function CollectionCard({ item, index, onOpen, onEdit, onDelete }
       style={{ ["--a" as string]: c.a, ["--b" as string]: c.b, ["--sd" as string]: `${(index % 5) * 1.1}s` }}
       className="group card-border relative cursor-pointer rounded-[1.75rem] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_70px_-30px_var(--b)]"
     >
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
+      <div className="relative clip-round rounded-[1.75rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
         <div className="relative overflow-hidden" style={{ aspectRatio: shape }}>
           <div className="absolute inset-0" style={{ background: `radial-gradient(70% 60% at 50% 40%, ${c.b}55, transparent 70%)` }} />
           {item.imageUrl ? (

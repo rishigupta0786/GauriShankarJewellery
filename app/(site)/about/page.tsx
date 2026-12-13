@@ -61,7 +61,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="relative py-28 md:py-40">
-        <div className="mx-auto grid max-w-7xl gap-16 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-16 px-6 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Reveal><p className="eyebrow mb-5">Since 1951</p></Reveal>
             <h2 className="font-display text-5xl font-light leading-[1.05] md:text-6xl">
@@ -108,7 +108,7 @@ export default function AboutPage() {
           <h2 className="mb-16 font-display text-5xl font-light md:text-7xl">
             <SplitWords text="Our values" />
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.1}>
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-ivory/10 bg-ink-3/60 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50">

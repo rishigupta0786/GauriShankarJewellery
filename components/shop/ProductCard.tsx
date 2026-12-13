@@ -34,7 +34,7 @@ export default function ProductCard({ product, onOpen, index = 0 }: { product: P
         style={{ ["--a" as string]: c.a, ["--b" as string]: c.b, ["--sd" as string]: `${(index % 5) * 1.1}s` }}
         className="group card-border relative h-full cursor-pointer rounded-[1.9rem] transition-shadow duration-500 hover:shadow-[0_40px_90px_-30px_var(--b)]"
       >
-        <div className="relative flex h-full flex-col overflow-hidden rounded-[1.9rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
+        <div className="relative clip-round flex h-full flex-col rounded-[1.9rem] bg-gradient-to-b from-ink-3 via-ink-2 to-ink ring-1 ring-ivory/10">
           {/* ---------- Media stage ---------- */}
           <div className="relative overflow-hidden transition-[aspect-ratio] duration-500" style={{ aspectRatio: shape }}>
             {/* coloured spotlight behind the piece */}

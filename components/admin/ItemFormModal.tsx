@@ -73,7 +73,7 @@ export default function ItemFormModal({ isEditMode, formData, previewUrls, loadi
           <section>
             <h3 className="eyebrow mb-1">Images</h3>
             <p className="mb-4 text-xs text-muted">Main image is required. Side views are optional.</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FileUploadBox type="main" label="Main image" previewUrl={previewUrls.main} onFileSelect={onFileSelect} onRemoveFile={onRemoveFile} isRequired />
               <FileUploadBox type="side1" label="Side view 1" previewUrl={previewUrls.side1} onFileSelect={onFileSelect} onRemoveFile={onRemoveFile} />
               <FileUploadBox type="side2" label="Side view 2" previewUrl={previewUrls.side2} onFileSelect={onFileSelect} onRemoveFile={onRemoveFile} />
@@ -93,7 +93,7 @@ export default function ItemFormModal({ isEditMode, formData, previewUrls, loadi
 
           <section>
             <h3 className="eyebrow mb-5">Specifications</h3>
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {input("articleCode", "Article code", "e.g. RK1001")}
               {input("designName", "Design name", "e.g. Rajkot")}
               {input("grossWeight", "Gross weight", "e.g. 1.235", "grams")}

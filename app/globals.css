@@ -209,25 +209,31 @@ body {
 @keyframes breathe { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
 @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
 
-/* Rotating gradient border, revealed on hover (card needs class "group card-border"). */
-.card-border { position: relative; animation: glow-pulse 4.5s ease-in-out infinite; }
+/* Rotating gradient border. Drawn BEHIND the card (no CSS masks), so it renders the
+   same on iOS Safari. The card's own opaque background hides everything but the ring. */
+.card-border { position: relative; isolation: isolate; animation: glow-pulse 4.5s ease-in-out infinite; }
 .card-border::before {
   content: "";
   position: absolute;
   inset: -1.5px;
   border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--angle), transparent 0 40%, var(--a, #c8a24c) 62%, #8b5cf6 80%, var(--a, #c8a24c) 92%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: .55;
+  z-index: -1;
+  background: conic-gradient(from var(--angle), rgb(255 255 255 / .04) 0 40%, var(--a, #c8a24c) 62%, #8b5cf6 80%, var(--a, #c8a24c) 92%, rgb(255 255 255 / .04) 100%);
+  opacity: .6;
   transition: opacity .5s;
   animation: spin-angle 4s linear infinite;
   pointer-events: none;
-  z-index: 5;
 }
 .group:hover.card-border::before, .group:focus-visible.card-border::before { opacity: 1; }
+
+/* Clip children to rounded corners reliably (iOS Safari ignores overflow+radius on
+   transformed / animated children without this). */
+.clip-round {
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  transform: translateZ(0);
+}
 
 /* Light sweep across the media on hover */
 .sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }

@@ -132,7 +132,7 @@ export default function ContactPage() {
 
       {/* Main: visiting card + quick actions */}
       <section className="relative pb-10">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           {/* Visiting card */}
           <Reveal x={-40} y={0} className="mx-auto w-full max-w-md">
             <TiltCard max={9}>
@@ -173,7 +173,7 @@ export default function ContactPage() {
               <span className="hairline flex-1" />
             </div>
           </Reveal>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {social.map((c, i) => (
               <Reveal key={c.name} delay={i * 0.1}>
                 <Tile c={c} />
@@ -191,14 +191,14 @@ export default function ContactPage() {
               <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-violet-600/30 blur-[90px]" />
               <div className="absolute -bottom-24 left-10 h-64 w-64 rounded-full bg-gold/15 blur-[90px]" />
               <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-                <div className="flex items-center gap-6">
-                  <span className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gold-gradient text-3xl text-ink">
+                <div className="flex min-w-0 items-center gap-4 sm:gap-6">
+                  <span className="relative flex h-16 w-16 shrink-0 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gold-gradient text-3xl text-ink">
                     <FiMapPin />
                     <span className="absolute inset-0 animate-ping rounded-full bg-gold/40 [animation-duration:2.6s]" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="eyebrow !text-[0.62rem]">Visit our showroom</p>
-                    <p className="mt-2 font-display text-4xl leading-tight sm:text-5xl">Mahrajganj, Ghazipur</p>
+                    <p className="mt-2 font-display text-3xl leading-tight sm:text-5xl">Mahrajganj, Ghazipur</p>
                     <p className="mt-1 text-ivory/60">Uttar Pradesh, India</p>
                   </div>
                 </div>

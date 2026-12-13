@@ -62,7 +62,7 @@ export default function Hero() {
         <Image src="/16191.png" alt="" width={300} height={420} />
       </motion.div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-6 pb-14 pt-28 sm:pt-32 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 mx-auto grid grid-cols-1 w-full max-w-7xl flex-1 items-center gap-12 px-6 pb-14 pt-28 sm:pt-32 lg:grid-cols-[1.1fr_0.9fr]">
         {/* Copy */}
         <motion.div style={{ y: textY, opacity: textOpacity }} className="text-center lg:text-left">
           <motion.p
