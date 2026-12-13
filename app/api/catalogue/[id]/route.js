@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 
@@ -39,6 +40,9 @@ export async function GET(request, context) {
 // UPDATE item
 export async function PUT(request, context) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     if (!mongoose.connections[0].readyState) {
       await mongoose.connect(process.env.MONGODB_URI);
     }
@@ -81,6 +85,9 @@ export async function PUT(request, context) {
 // DELETE item
 export async function DELETE(request, context) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     if (!mongoose.connections[0].readyState) {
       await mongoose.connect(process.env.MONGODB_URI);
     }

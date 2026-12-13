@@ -8,42 +8,34 @@ import rightpeacock from "@/public/16191.png";
 import Particles from "@/components/Particles";
 
 type MetalPrices = {
-  gold: number;
+  gold: Record<string, number>;
   silver: number;
 };
 
 export default function Banner() {
   const [prices, setPrices] = useState<MetalPrices | null>(null);
-
-  const USD_INR = 90;
-  const OUNCE_TO_GRAM = 31.1035;
-  const INDIA_FACTOR = 1.08;
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const fetchPrices = async () => {
       try {
-        const res = await fetch(
-          "https://api.metalpriceapi.com/v1/latest?api_key=3dd56d62edd7c834c41c5dd2663bc9e2&base=USD&currencies=EUR,XAU,XAG"
-        );
-        const data = await res.json();
-        console.log(data);
-        
-        // Extract rates from the response
-        const goldUSD = 1 / data.rates.XAU; // Convert XAU/USD to USD/XAU
-        const silverUSD = 1 / data.rates.XAG; // Convert XAG/USD to USD/XAG
-
-        const goldINR = ((goldUSD * USD_INR) / OUNCE_TO_GRAM) * INDIA_FACTOR;
-        const silverINR = ((silverUSD * USD_INR) / OUNCE_TO_GRAM) * INDIA_FACTOR;
-        setPrices({ gold: goldINR, silver: silverINR });
+        const res = await fetch("/api/metal-prices");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setPrices(await res.json());
+        setFailed(false);
       } catch (err) {
         console.error("Failed to fetch metal prices:", err);
+        setFailed(true);
       }
     };
 
     fetchPrices();
-    const interval = setInterval(fetchPrices, 3600000); // 1 hour
+    const interval = setInterval(fetchPrices, 300000); // 5 min
     return () => clearInterval(interval);
   }, []);
+
+  const fmt = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+  const placeholder = failed ? "Unavailable" : "Loading...";
 
   return (
     <section
@@ -91,15 +83,26 @@ export default function Banner() {
 
       {/* Prices Container - Pushed to the bottom */}
       <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-4 px-4  -mb-15 relative z-10">
-        <div className="flex items-center justify-center px-6 py-3 border border-gray-700 rounded-xl bg-gray-800/70 backdrop-blur-md shadow-lg hover:shadow-[0_0_15px_5px_rgba(255,191,0,0.8)] transition-all duration-300">
+        <div className="group relative flex items-center justify-center px-6 py-3 border border-gray-700 rounded-xl bg-gray-800/70 backdrop-blur-md shadow-lg hover:shadow-[0_0_15px_5px_rgba(255,191,0,0.8)] transition-all duration-300 cursor-default">
           <span className="font-sans text-sm text-amber-400 font-medium">
-            GOLD :- {prices ? `₹${prices.gold.toFixed(0)}/g` : "Loading..."}
+            GOLD (24K) :- {prices ? `${fmt(prices.gold["24K"])}/g` : placeholder}
           </span>
+          {prices && (
+            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-200 absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-52 rounded-xl border border-amber-500/40 bg-gray-900/95 backdrop-blur-md p-3 shadow-xl z-20">
+              <p className="text-xs text-gray-400 mb-2 text-center">Gold rate per gram (India)</p>
+              {Object.entries(prices.gold).map(([k, v]) => (
+                <div key={k} className="flex justify-between text-sm text-amber-300 py-0.5">
+                  <span>{k}</span>
+                  <span className="font-medium">{fmt(v)}/g</span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-center px-6 py-3 border border-gray-700 rounded-xl bg-gray-800/70 backdrop-blur-md shadow-lg hover:shadow-[0_0_15px_5px_rgba(192,192,192,0.8)] transition-all duration-300">
           <span className="font-sans text-sm text-gray-300 font-medium">
-            SILVER :- {prices ? `₹${prices.silver.toFixed(0)}/g` : "Loading..."}
+            SILVER :- {prices ? `${fmt(prices.silver)}/g` : placeholder}
           </span>
         </div>
       </div>

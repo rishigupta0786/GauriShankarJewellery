@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
-  const isLoggedIn = request.cookies.get("isLoggedIn");
+  let user: string | null = null;
+  try {
+    user = verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
+  } catch {
+    user = null;
+  }
 
   // Protect dashboard
-  if (!isLoggedIn && request.nextUrl.pathname.startsWith("/dashboard")) {
+  if (!user && request.nextUrl.pathname.startsWith("/dashboard")) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 

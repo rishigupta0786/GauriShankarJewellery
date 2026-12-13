@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 
@@ -49,6 +50,9 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     if (!mongoose.connections[0].readyState) {
       await mongoose.connect(process.env.MONGODB_URI);
     }
@@ -86,6 +90,9 @@ export async function POST(request) {
 // Updated PUT method - accept ID in body like DELETE
 export async function PUT(request) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     if (!mongoose.connections[0].readyState) {
       await mongoose.connect(process.env.MONGODB_URI);
     }
@@ -140,6 +147,9 @@ export async function PUT(request) {
 
 export async function DELETE(request) {
   try {
+    const denied = requireAdmin(request);
+    if (denied) return denied;
+
     if (!mongoose.connections[0].readyState) {
       await mongoose.connect(process.env.MONGODB_URI);
     }

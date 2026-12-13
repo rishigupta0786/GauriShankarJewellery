@@ -36,6 +36,14 @@ export default function LuxuryNavbar() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Reflect real login state (httpOnly cookie, so ask the server)
+  useEffect(() => {
+    fetch("/api/session")
+      .then((r) => r.json())
+      .then((d) => setIsLoggedIn(!!d.loggedIn))
+      .catch(() => setIsLoggedIn(false));
+  }, []);
+
   // Fetch catalogue data
   useEffect(() => {
     const fetchCatalogue = async () => {
