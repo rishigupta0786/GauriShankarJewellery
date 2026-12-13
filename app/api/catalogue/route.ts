@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth';
 import { NextRequest, NextResponse } from 'next/server';
 import mongoose from 'mongoose';
+import connectDB from '@/lib/mongodb';
 
 // Create a simple schema
 const catalogueSchema = new mongoose.Schema({
@@ -14,10 +15,7 @@ const Catalogue = mongoose.models.Catalogue || mongoose.model('Catalogue', catal
 
 export async function GET() {
   try {
-    // Connect to MongoDB
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI!);
-    }
+    await connectDB();
     
     // Fetch all items, sorted by newest first
     const items = await Catalogue.find({}).sort({ createdAt: -1 });
@@ -34,10 +32,7 @@ export async function POST(request: NextRequest) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    // Connect to MongoDB
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI!);
-    }
+    await connectDB();
     
     const body = await request.json();
     

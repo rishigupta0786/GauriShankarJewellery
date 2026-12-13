@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
+import connectDB from '@/lib/mongodb';
 
 // Updated schema with jewelry fields
 const itemSchema = new mongoose.Schema({
@@ -27,9 +28,7 @@ const Item = mongoose.models.Item || mongoose.model('Item', itemSchema);
 
 export async function GET(request) {
   try {
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const { searchParams } = new URL(request.url);
     const categoryId = searchParams.get('categoryId');
@@ -53,9 +52,7 @@ export async function POST(request) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const body = await request.json();
     
@@ -93,9 +90,7 @@ export async function PUT(request) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const body = await request.json();
     const { id, ...updateData } = body;
@@ -150,9 +145,7 @@ export async function DELETE(request) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     // Get ID from request body
     const body = await request.json();

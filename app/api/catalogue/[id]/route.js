@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth';
 import { NextResponse } from 'next/server';
 import mongoose from 'mongoose';
+import connectDB from '@/lib/mongodb';
 
 const catalogueSchema = new mongoose.Schema({
   title: String,
@@ -14,9 +15,7 @@ const Catalogue = mongoose.models.Catalogue || mongoose.model('Catalogue', catal
 // GET single item
 export async function GET(request, context) {
   try {
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const { id } = await context.params;
     
@@ -43,9 +42,7 @@ export async function PUT(request, context) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const { id } = await context.params;
     const body = await request.json();
@@ -88,9 +85,7 @@ export async function DELETE(request, context) {
     const denied = requireAdmin(request);
     if (denied) return denied;
 
-    if (!mongoose.connections[0].readyState) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await connectDB();
     
     const { id } = await context.params;
     
